@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://ck0f2s46v1p1b"]
+
+[ext_resource type="Script" uid="uid://dk4nu71jtenql" path="res://main.gd" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://dn66ceu1v2ynj" path="res://mob.tscn" id="2_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://cxwwl23oy3jr1" path="res://player.tscn" id="2_h2yge"]
+[ext_resource type="PackedScene" uid="uid://d2pf7c3kcwpkq" path="res://hud.tscn" id="4_1bvp3"]
+[ext_resource type="Script" uid="uid://b210j8bqf78h0" path="res://hud.gd" id="5_lquwl"]
+
+[sub_resource type="Curve2D" id="Curve2D_1bvp3"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 480, 0, 0, 0, 0, 0, 480, 720, 0, 0, 0, 0, 0, 720, 0, 0, 0, 0, 0, 0)
+}
+point_count = 5
+
+[node name="Main" type="Node" unique_id=788828764]
+script = ExtResource("1_0xm2m")
+mob_scene = ExtResource("2_1bvp3")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1230540023]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 480.0
+offset_bottom = 720.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.129412, 0.231373, 0.427451, 1)
+
+[node name="Player" parent="." unique_id=1960472878 instance=ExtResource("2_h2yge")]
+
+[node name="MobTimer" type="Timer" parent="." unique_id=1386242999]
+wait_time = 0.5
+
+[node name="ScoreTimer" type="Timer" parent="." unique_id=785677428]
+
+[node name="StartTimer" type="Timer" parent="." unique_id=1337191850]
+wait_time = 2.0
+one_shot = true
+
+[node name="StartPosition" type="Marker2D" parent="." unique_id=27165037]
+position = Vector2(240, 450)
+
+[node name="MobPath" type="Path2D" parent="." unique_id=613639351]
+curve = SubResource("Curve2D_1bvp3")
+
+[node name="MobSpawnLocation" type="PathFollow2D" parent="MobPath" unique_id=724464413]
+
+[node name="HUD" parent="." unique_id=1521872676 instance=ExtResource("4_1bvp3")]
+script = ExtResource("5_lquwl")
+
+[connection signal="body_entered" from="Player" to="Player" method="_on_body_entered"]
+[connection signal="hit" from="Player" to="." method="game_over"]
+[connection signal="timeout" from="MobTimer" to="." method="_on_mob_timer_timeout"]
+[connection signal="timeout" from="ScoreTimer" to="." method="_on_score_timer_timeout"]
+[connection signal="timeout" from="StartTimer" to="." method="_on_start_timer_timeout"]
+[connection signal="start_game" from="HUD" to="." method="_on_hud_start_game"]
